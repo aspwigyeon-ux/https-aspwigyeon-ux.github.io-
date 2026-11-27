@@ -24,10 +24,10 @@
   const VIEW = { x: 0, y: 0, w: 1000, h: 860 };
 
   const ZONES = {
-    desk:    { name: '작업실', color: '#4FB9E8', status: '집중 작업 중',  rect: [54, 54, 426, 358],  spot: { x: 267, y: 340 } },
-    meeting: { name: '회의실', color: '#A98CF2', status: '회의 중',       rect: [520, 54, 426, 358], spot: { x: 733, y: 388 } },
-    lounge:  { name: '라운지', color: '#4FC194', status: '커피 타임',     rect: [54, 448, 426, 358], spot: { x: 267, y: 706 } },
-    lobby:   { name: '로비',   color: '#F0A94C', status: '로비에서 대기 중', rect: [520, 448, 426, 358], spot: { x: 733, y: 686 } }
+    desk:    { name: '작업실', color: '#4FB9E8', status: '집중 작업 중',  rect: [54, 54, 426, 358],  spot: { x: 267, y: 340 }, spots: [[180, 300], [267, 340], [360, 300], [230, 380]] },
+    meeting: { name: '회의실', color: '#A98CF2', status: '회의 중',       rect: [520, 54, 426, 358], spot: { x: 733, y: 388 }, spots: [[640, 388], [733, 388], [826, 388], [600, 300]] },
+    lounge:  { name: '라운지', color: '#4FC194', status: '커피 타임',     rect: [54, 448, 426, 358], spot: { x: 267, y: 706 }, spots: [[200, 706], [300, 700], [380, 660], [150, 620]] },
+    lobby:   { name: '로비',   color: '#F0A94C', status: '로비에서 대기 중', rect: [520, 448, 426, 358], spot: { x: 733, y: 686 }, spots: [[640, 690], [733, 686], [830, 686], [880, 560]] }
   };
   const ZONE_KEYS = Object.keys(ZONES);
 
@@ -337,8 +337,13 @@
   function goToZone(key, member = me) {
     const z = ZONES[key];
     if (!z) return;
-    const jitter = member.isMe ? 0 : rand(-16, 16);
-    moveTo(member, z.spot.x + jitter, z.spot.y + rand(-10, 10));
+    if (member.isMe) {
+      moveTo(member, z.spot.x, z.spot.y);
+    } else {
+      const [sx, sy] = pick(z.spots || [[z.spot.x, z.spot.y]]);
+      const p = freeSpot(sx, sy, 26, member);
+      moveTo(member, p.x, p.y);
+    }
     ripple(z.spot.x, z.spot.y);
   }
 
@@ -511,7 +516,6 @@
   let rafId = 0;
   let sortTick = 0;
 
-  // 앞에 있는(아래쪽) 캐릭터가 위에 보이도록 순서 정리
   function sortCritters() {
     const list = all().slice().sort((a, b) => a.y - b.y);
     const parent = $('#critters');
@@ -520,10 +524,33 @@
     if (changed) list.forEach(m => parent.appendChild(m.el));
   }
 
+  // 서 있는 피클끼리 겹치지 않게 살살 밀어냅니다.
+  function separate() {
+    const list = all();
+    const MIN = 64;
+    for (let i = 0; i < list.length; i++) {
+      for (let j = i + 1; j < list.length; j++) {
+        const a = list[i], b = list[j];
+        if (a.target || b.target) continue;
+        let dx = b.x - a.x, dy = b.y - a.y;
+        let d = Math.hypot(dx, dy);
+        if (d >= MIN) continue;
+        if (d < 0.8) { dx = rand(-1, 1) || 0.5; dy = 0.5; d = Math.hypot(dx, dy); }
+        const push = Math.min((MIN - d) * 0.05, 0.8);
+        dx /= d; dy /= d;
+        a.x = clamp(a.x - dx * push, WALK.x1, WALK.x2);
+        a.y = clamp(a.y - dy * push, WALK.y1, WALK.y2);
+        b.x = clamp(b.x + dx * push, WALK.x1, WALK.x2);
+        b.y = clamp(b.y + dy * push, WALK.y1, WALK.y2);
+      }
+    }
+  }
+
   function frame(now) {
     const dt = Math.min(0.05, Math.max(0, (now - last) / 1000));
     last = now;
     all().forEach(m => stepMember(m, dt, now));
+    separate();
     if (Live.on) Live.publish();
     if (++sortTick % 10 === 0) sortCritters();
     updateBubbles();
@@ -639,7 +666,8 @@
     replyTimer = setTimeout(() => {
       const zone = rule && rule.zone ? ZONES[rule.zone] : null;
       if (zone) {
-        const p = freeSpot(zone.spot.x, zone.spot.y, 50, speaker);
+        const [sx, sy] = pick(zone.spots || [[zone.spot.x, zone.spot.y]]);
+        const p = freeSpot(sx, sy, 30, speaker);
         moveTo(speaker, p.x, p.y);
         setTimeout(() => say(speaker, line, 5200), 900);
       } else {
@@ -994,7 +1022,8 @@
       if (m && !m.target) {
         const key = Math.random() < 0.68 ? m.home : pick(ZONE_KEYS);
         const z = ZONES[key];
-        const p = freeSpot(z.spot.x, z.spot.y, 95, m);
+        const [sx, sy] = pick(z.spots || [[z.spot.x, z.spot.y]]);
+        const p = freeSpot(sx, sy, 34, m);
         moveTo(m, p.x, p.y);
         if (Math.random() < 0.42) setTimeout(() => say(m, pick(CHATTER), 3600), 2600);
       }
