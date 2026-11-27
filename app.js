@@ -46,7 +46,7 @@
     'ㄷ': { d: ['M78 22 H30 V78 H78'], eyes: [[50, 50], [64, 50]] },
     'ㄱ': { d: ['M30 22 H78 V80'], eyes: [[50, 52], [64, 52]] },
     'ㅋ': { d: ['M30 18 H74 V82', 'M30 50 H74'], eyes: [[46, 34], [58, 34]] },
-    'ㅎ': { d: ['M40 16 H60', 'M50 24 V32', 'M50 62 m-20 0 a20 20 0 1 0 40 0 a20 20 0 1 0 -40 0'], eyes: [[45, 62], [55, 62]] }
+    'ㅎ': { d: ['M34 14 H66', 'M50 22 V30', 'M50 60 m-20 0 a20 20 0 1 0 40 0 a20 20 0 1 0 -40 0'], eyes: [[45, 60], [55, 60]] }
   };
   const SHAPE_KEYS = Object.keys(SHAPES);
 
@@ -282,7 +282,7 @@
     const shape = add(body, 'g', { class: 'c-shape' });
     shape.innerHTML = shapeMarkup(m.shape, m.color);
 
-    const name = addText(g, m.name, { class: 'c-name', x: 0, y: 24, 'text-anchor': 'middle' });
+    const name = addText(g, m.name, { class: 'c-name', x: 0, y: 20, 'text-anchor': 'middle' });
 
     g.addEventListener('click', ev => {
       ev.stopPropagation();
@@ -489,11 +489,23 @@
 
   let last = performance.now();
   let rafId = 0;
+  let sortTick = 0;
+
+  // 앞에 있는(아래쪽) 캐릭터가 위에 보이도록 순서 정리
+  function sortCritters() {
+    const list = all().slice().sort((a, b) => a.y - b.y);
+    const parent = $('#critters');
+    let changed = false;
+    list.forEach((m, i) => { if (parent.children[i] !== m.el) changed = true; });
+    if (changed) list.forEach(m => parent.appendChild(m.el));
+  }
+
   function frame(now) {
     const dt = Math.min(0.05, Math.max(0, (now - last) / 1000));
     last = now;
     all().forEach(m => stepMember(m, dt, now));
     if (Live.on) Live.publish();
+    if (++sortTick % 10 === 0) sortCritters();
     updateBubbles();
     updateCamera(dt);
     rafId = requestAnimationFrame(frame);
@@ -611,7 +623,7 @@
         setTimeout(() => say(speaker, line, 5200), 900);
       } else {
         // 내 근처로 와서 대답
-        moveTo(speaker, me.x + rand(-70, 70), me.y + rand(30, 70));
+        moveTo(speaker, me.x + rand(-100, 100), me.y + rand(58, 96));
         setTimeout(() => say(speaker, line, 5200), 900);
       }
       setTimeout(() => pushMessage({ id: 's' + Date.now(), name: speaker.name, shape: speaker.shape, color: speaker.color, text: line, ts: Date.now() }), zone ? 1000 : 620);
@@ -912,12 +924,12 @@
      15. 데모 친구 피클
      ───────────────────────────────────────────── */
   const FRIENDS = [
-    { name: '루미', shape: 'ㅇ', color: '#B9A6F5', home: 'lounge' },
-    { name: '보리', shape: 'ㄴ', color: '#8FD9B6', home: 'desk' },
-    { name: '콩이', shape: 'ㅅ', color: '#FFB59E', home: 'meeting' },
-    { name: '도토리', shape: 'ㅎ', color: '#FFD37A', home: 'meeting' },
-    { name: '하루', shape: 'ㅂ', color: '#F7A8C4', home: 'lobby' },
-    { name: '모모', shape: 'ㄷ', color: '#9EC5F5', home: 'desk' }
+    { name: '루미', shape: 'ㅇ', color: '#B9A6F5', home: 'lounge', at: { x: 150, y: 656 } },
+    { name: '보리', shape: 'ㄴ', color: '#8FD9B6', home: 'desk', at: { x: 140, y: 330 } },
+    { name: '콩이', shape: 'ㅅ', color: '#FFB59E', home: 'meeting', at: { x: 620, y: 300 } },
+    { name: '도토리', shape: 'ㅎ', color: '#FFD37A', home: 'meeting', at: { x: 852, y: 330 } },
+    { name: '하루', shape: 'ㅂ', color: '#F7A8C4', home: 'lobby', at: { x: 838, y: 610 } },
+    { name: '모모', shape: 'ㄷ', color: '#9EC5F5', home: 'desk', at: { x: 392, y: 330 } }
   ];
 
   const CHATTER = [
@@ -938,8 +950,8 @@
       const m = {
         id: 'sim' + i,
         name: f.name, shape: f.shape, color: f.color,
-        x: home.spot.x + rand(-90, 90),
-        y: home.spot.y + rand(-40, 40),
+        x: f.at ? f.at.x : home.spot.x + rand(-90, 90),
+        y: f.at ? f.at.y : home.spot.y + rand(-40, 40),
         target: null, bubble: null, dir: 1, zone: f.home,
         phase: rand(0, 6), home: f.home
       };
@@ -1198,7 +1210,7 @@
     setTimeout(() => {
       if (state.mode === 'demo' && sims.length) {
         const f = sims[0];
-        moveTo(f, me.x + 78, me.y + 46);
+        moveTo(f, me.x + 118, me.y + 62);
       }
     }, 1600);
   }
