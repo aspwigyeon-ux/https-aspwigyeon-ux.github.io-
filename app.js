@@ -315,6 +315,25 @@
     if (opts.silent !== true && m.isMe) updateStatus();
   }
 
+  // 다른 피클과 너무 가깝지 않은 자리를 고릅니다.
+  function freeSpot(cx, cy, spread = 50, exclude = null, minDist = 54) {
+    let best = { x: cx, y: cy }, bestScore = -1;
+    for (let i = 0; i < 16; i++) {
+      const p = {
+        x: clamp(cx + rand(-spread, spread), WALK.x1, WALK.x2),
+        y: clamp(cy + rand(-spread, spread), WALK.y1, WALK.y2)
+      };
+      let near = Infinity;
+      all().forEach(o => {
+        if (o === exclude) return;
+        near = Math.min(near, Math.hypot(o.x - p.x, o.y - p.y));
+      });
+      if (near > bestScore) { bestScore = near; best = p; }
+      if (near > minDist) return p;
+    }
+    return best;
+  }
+
   function goToZone(key, member = me) {
     const z = ZONES[key];
     if (!z) return;
@@ -479,7 +498,8 @@
           const f = pick(sims);
           setTimeout(() => {
             if (f.target) return;
-            moveTo(f, zz.spot.x + rand(-40, 40), zz.spot.y + rand(-26, 26));
+            const p = freeSpot(zz.spot.x, zz.spot.y, 70, f);
+            moveTo(f, p.x, p.y);
             setTimeout(() => say(f, pick([`${zz.name}에 저도 갈게요!`, `${zz.name} 같이 가요~`, `저도 ${zz.name}에서 도울게요!`]), 3400), 2400);
           }, rand(700, 1600));
         }
@@ -619,11 +639,13 @@
     replyTimer = setTimeout(() => {
       const zone = rule && rule.zone ? ZONES[rule.zone] : null;
       if (zone) {
-        moveTo(speaker, zone.spot.x + rand(-40, 40), zone.spot.y + rand(-26, 26));
+        const p = freeSpot(zone.spot.x, zone.spot.y, 50, speaker);
+        moveTo(speaker, p.x, p.y);
         setTimeout(() => say(speaker, line, 5200), 900);
       } else {
         // 내 근처로 와서 대답
-        moveTo(speaker, me.x + rand(-100, 100), me.y + rand(58, 96));
+        const p = freeSpot(me.x, me.y + 78, 46, speaker);
+        moveTo(speaker, p.x, p.y);
         setTimeout(() => say(speaker, line, 5200), 900);
       }
       setTimeout(() => pushMessage({ id: 's' + Date.now(), name: speaker.name, shape: speaker.shape, color: speaker.color, text: line, ts: Date.now() }), zone ? 1000 : 620);
@@ -684,7 +706,8 @@
     toast('메모를 화이트보드에 붙였어요 📋');
     if (state.mode === 'demo' && sims.length && Math.random() < 0.5) {
       const f = pick(sims);
-      moveTo(f, ZONES.meeting.spot.x + rand(-40, 40), ZONES.meeting.spot.y + rand(-20, 20));
+      const p = freeSpot(ZONES.meeting.spot.x, ZONES.meeting.spot.y, 50, f);
+      moveTo(f, p.x, p.y);
       setTimeout(() => say(f, pick(['새 안건 확인했어요! 회의실에 붙여둘게요 📌', '메모 봤어요. 우선순위 같이 정해봐요!']), 4200), 2200);
     }
   }
@@ -732,8 +755,8 @@
   function callMember(m) {
     if (m.isMe) return;
     const z = zoneAt(me.x, me.y);
-    const spot = z ? ZONES[z].spot : { x: me.x + 60, y: me.y + 40 };
-    moveTo(m, me.x + rand(-70, 70), me.y + rand(26, 60));
+    const p = freeSpot(me.x, me.y + 64, 46, m);
+    moveTo(m, p.x, p.y);
     say(m, pick([`부르셨어요? 지금 갈게요!`, `${z ? ZONES[z].name : '거기'}로 바로 갈게요 🏃`, '네! 도착했어요 😊']), 3600);
     flashZone(z);
   }
@@ -971,7 +994,8 @@
       if (m && !m.target) {
         const key = Math.random() < 0.68 ? m.home : pick(ZONE_KEYS);
         const z = ZONES[key];
-        moveTo(m, z.spot.x + rand(-95, 95), z.spot.y + rand(-55, 55));
+        const p = freeSpot(z.spot.x, z.spot.y, 95, m);
+        moveTo(m, p.x, p.y);
         if (Math.random() < 0.42) setTimeout(() => say(m, pick(CHATTER), 3600), 2600);
       }
       wanderTimers.push(setTimeout(loop, rand(3200, 7200)));
@@ -1210,7 +1234,8 @@
     setTimeout(() => {
       if (state.mode === 'demo' && sims.length) {
         const f = sims[0];
-        moveTo(f, me.x + 118, me.y + 62);
+        const p = freeSpot(me.x + 118, me.y + 62, 24, f);
+        moveTo(f, p.x, p.y);
       }
     }, 1600);
   }
