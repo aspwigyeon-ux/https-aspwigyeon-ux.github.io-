@@ -1026,7 +1026,7 @@
         moveTo(m, p.x, p.y);
         if (Math.random() < 0.42) setTimeout(() => say(m, pick(CHATTER), 3600), 2600);
       }
-      wanderTimers.push(setTimeout(loop, rand(3200, 7200)));
+      wanderTimers.push(setTimeout(loop, rand(5200, 11000)));
     };
     wanderTimers.push(setTimeout(loop, rand(2400, 4200)));
   }
