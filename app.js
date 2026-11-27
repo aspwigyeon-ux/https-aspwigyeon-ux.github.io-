@@ -531,12 +531,11 @@
     for (let i = 0; i < list.length; i++) {
       for (let j = i + 1; j < list.length; j++) {
         const a = list[i], b = list[j];
-        if (a.target || b.target) continue;
         let dx = b.x - a.x, dy = b.y - a.y;
         let d = Math.hypot(dx, dy);
         if (d >= MIN) continue;
         if (d < 0.8) { dx = rand(-1, 1) || 0.5; dy = 0.5; d = Math.hypot(dx, dy); }
-        const push = Math.min((MIN - d) * 0.05, 0.8);
+        const push = Math.min((MIN - d) * 0.055, 0.75);
         dx /= d; dy /= d;
         a.x = clamp(a.x - dx * push, WALK.x1, WALK.x2);
         a.y = clamp(a.y - dy * push, WALK.y1, WALK.y2);
