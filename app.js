@@ -436,7 +436,7 @@
     setTargetView(me.x - w / 2, me.y - h / 2, w, h);
     const btn = $('#btnZoom');
     btn.setAttribute('aria-pressed', 'true');
-    btn.innerHTML = '<span aria-hidden="true">🗺️</span> 전체 보기';
+    btn.innerHTML = '<span aria-hidden="true">🗺️</span> 전체';
   }
 
   function updateCamera(dt) {
