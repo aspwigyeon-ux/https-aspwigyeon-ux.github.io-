@@ -52,7 +52,7 @@
 
   const COLORS = ['#5AC2EE', '#B9A6F5', '#8FD9B6', '#FFB59E', '#FFD37A', '#F7A8C4', '#9EC5F5', '#C7B6A0'];
 
-  const CRITTER_SCALE = 0.66;
+  const CRITTER_SCALE = 0.7;
 
   function shapeMarkup(shape, color) {
     const s = SHAPES[shape] || SHAPES['ㅁ'];
@@ -201,12 +201,12 @@
     add(g, 'rect', { x: 80, y: 500, width: 376, height: 290, rx: 26, fill: '#DCF1E7', opacity: '.75' });
     add(g, 'rect', { x: 80, y: 500, width: 376, height: 290, rx: 26, fill: 'none', stroke: '#B7E4D2', 'stroke-width': 2, 'stroke-dasharray': '9 10' });
     // 소파
-    add(g, 'rect', { x: 96, y: 548, width: 190, height: 78, rx: 20, fill: '#B4E3CA' });
-    add(g, 'rect', { x: 106, y: 578, width: 170, height: 42, rx: 15, fill: '#DDF5EA' });
+    add(g, 'rect', { x: 96, y: 548, width: 190, height: 78, rx: 20, fill: '#B4E3CA', stroke: '#96D2B4', 'stroke-width': 2 });
+    add(g, 'rect', { x: 106, y: 578, width: 170, height: 42, rx: 15, fill: '#DDF5EA', stroke: '#B7E4D2', 'stroke-width': 2 });
     add(g, 'rect', { x: 96, y: 548, width: 20, height: 78, rx: 10, fill: '#9FD9BC' });
     add(g, 'rect', { x: 266, y: 548, width: 20, height: 78, rx: 10, fill: '#9FD9BC' });
-    add(g, 'rect', { x: 126, y: 554, width: 34, height: 24, rx: 9, fill: '#FFD37A' });
-    add(g, 'rect', { x: 218, y: 554, width: 34, height: 24, rx: 9, fill: '#FFB59E' });
+    add(g, 'rect', { x: 126, y: 554, width: 34, height: 24, rx: 9, fill: '#FFD37A', stroke: '#E9C167', 'stroke-width': 2 });
+    add(g, 'rect', { x: 218, y: 554, width: 34, height: 24, rx: 9, fill: '#FFB59E', stroke: '#EBA089', 'stroke-width': 2 });
     // 커피 테이블
     add(g, 'rect', { x: 318, y: 566, width: 98, height: 72, rx: 18, fill: '#DCC9B1' });
     add(g, 'rect', { x: 316, y: 556, width: 98, height: 72, rx: 18, fill: '#FFFCF6', stroke: '#E7D9C6', 'stroke-width': 2 });
@@ -214,8 +214,8 @@
     add(g, 'circle', { cx: 366, cy: 594, r: 8, fill: '#8FD9B6' });
     add(g, 'rect', { x: 340, y: 604, width: 44, height: 12, rx: 3, fill: '#EDE3D6', transform: 'rotate(-5 362 610)' });
     // 암체어
-    add(g, 'rect', { x: 96, y: 676, width: 96, height: 84, rx: 20, fill: '#B4E3CA' });
-    add(g, 'rect', { x: 106, y: 694, width: 76, height: 44, rx: 14, fill: '#DDF5EA' });
+    add(g, 'rect', { x: 96, y: 676, width: 96, height: 84, rx: 20, fill: '#B4E3CA', stroke: '#96D2B4', 'stroke-width': 2 });
+    add(g, 'rect', { x: 106, y: 694, width: 76, height: 44, rx: 14, fill: '#DDF5EA', stroke: '#B7E4D2', 'stroke-width': 2 });
     // 화분 2개
     plant(g, 424, 512, 0.95);
     plant(g, 132, 512, 0.7);
@@ -231,7 +231,6 @@
     add(g, 'circle', { cx: 728, cy: 556, r: 9, fill: '#FFD37A', stroke: '#E6B95E', 'stroke-width': 2 });
     add(g, 'rect', { x: 744, y: 546, width: 34, height: 22, rx: 4, fill: '#fff', stroke: '#E8DCCB', 'stroke-width': 2, transform: 'rotate(6 761 557)' });
     // 안내 의자
-    add(g, 'rect', { x: 670, y: 486, width: 56, height: 30, rx: 12, fill: '#FFE1C2' });
     // 도어 매트
     add(g, 'rect', { x: 690, y: 726, width: 150, height: 62, rx: 12, fill: '#F8E6CE', stroke: '#E3C9A4', 'stroke-width': 2, 'stroke-dasharray': '8 7' });
     addText(g, 'WELCOME', { x: 765, y: 764, 'text-anchor': 'middle', fill: '#CFA87C', 'font-size': 14, 'letter-spacing': 3, 'font-family': 'Jua, sans-serif' });
@@ -276,14 +275,14 @@
     g.dataset.cid = m.id;
     g.style.setProperty('--d', (Math.random() * 3).toFixed(2));
 
-    add(g, 'ellipse', { class: 'c-shadow', cx: 0, cy: 0, rx: 26, ry: 8.5, fill: '#2A2839', opacity: '.15' });
-    add(g, 'ellipse', { class: 'c-ring', cx: 0, cy: -42, rx: 41, ry: 50 });
+    add(g, 'ellipse', { class: 'c-shadow', cx: 0, cy: -2, rx: 25, ry: 7.5, fill: '#2A2839', opacity: '.15' });
 
     const body = add(g, 'g', { class: 'c-body' });
+    add(body, 'ellipse', { class: 'c-ring', cx: 0, cy: 0, rx: 52, ry: 56 });
     const shape = add(body, 'g', { class: 'c-shape' });
     shape.innerHTML = shapeMarkup(m.shape, m.color);
 
-    const name = addText(g, m.name, { class: 'c-name', x: 0, y: 34, 'text-anchor': 'middle' });
+    const name = addText(g, m.name, { class: 'c-name', x: 0, y: 24, 'text-anchor': 'middle' });
 
     g.addEventListener('click', ev => {
       ev.stopPropagation();
@@ -457,11 +456,11 @@
     m.walkPhase = (m.walkPhase || 0) + (moved ? dt * 11 : 0);
 
     const bob = moved ? Math.abs(Math.sin(m.walkPhase)) * 3.4 : Math.sin(now / 620 + (m.phase || 0)) * 1.1;
-    const tilt = moved ? Math.sin(m.walkPhase) * 3.2 : 0;
+    const tilt = moved ? Math.sin(m.walkPhase) * 2.6 : 0;
 
     if (m.el) {
       m.el.setAttribute('transform', `translate(${m.x.toFixed(2)},${m.y.toFixed(2)})`);
-      m.body.setAttribute('transform', `translate(0,${(-42 - bob).toFixed(2)}) rotate(${tilt.toFixed(2)}) scale(${(CRITTER_SCALE * m.dir).toFixed(3)},${CRITTER_SCALE})`);
+      m.body.setAttribute('transform', `translate(0,${(-39 - bob).toFixed(2)}) rotate(${tilt.toFixed(2)}) scale(${CRITTER_SCALE},${CRITTER_SCALE})`);
     }
   }
 

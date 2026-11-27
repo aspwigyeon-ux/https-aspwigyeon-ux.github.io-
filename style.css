@@ -160,8 +160,7 @@ code{ font-family:'SF Mono', ui-monospace, Menlo, monospace; }
 .map-viewport{
   position:relative;
   flex:1 1 auto; min-height:0;
-  background:
-    radial-gradient(120% 90% at 50% 0%, #F2E6D6 0%, #E3D3BE 100%);
+  background:#E3D3BE;
   overflow:hidden;
   display:flex; align-items:center; justify-content:center;
 }
@@ -243,7 +242,7 @@ code{ font-family:'SF Mono', ui-monospace, Menlo, monospace; }
 .critter .c-eyes{ transform-box:fill-box; transform-origin:center; animation:blink 5.6s infinite; animation-delay:calc(var(--d, 0) * 1s); }
 @keyframes blink{ 0%,92%,100%{ transform:scaleY(1) } 95%{ transform:scaleY(.1) } }
 .critter.is-me .c-name{ fill:#1E97C4; }
-.critter .c-name{ font-family:var(--font-display); font-size:19px; paint-order:stroke; stroke:#FFFDF8; stroke-width:5px; stroke-linejoin:round; fill:#5B5771; }
+.critter .c-name{ font-family:var(--font-display); font-size:17px; paint-order:stroke; stroke:#FFFDF8; stroke-width:5px; stroke-linejoin:round; fill:#5B5771; }
 .critter .c-ring{ fill:none; stroke:#2A2839; stroke-width:2.5; opacity:0; }
 .critter.is-me .c-ring{ stroke-dasharray:4 7; stroke-width:2; transform-box:fill-box; transform-origin:center; animation:ringPulse 3.4s ease-in-out infinite; }
 @keyframes ringPulse{ 0%,100%{ transform:scale(1); opacity:.32 } 50%{ transform:scale(1.05); opacity:.6 } }
