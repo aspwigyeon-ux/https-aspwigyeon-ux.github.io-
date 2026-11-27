@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>피클 합동 비서실 · 오피스 맵</title>
+<meta name="description" content="자음 몸체 피클 캐릭터들이 돌아다니는 2D 인터랙티브 사무실. 작업실 · 회의실 · 라운지 · 로비를 눌러 내 피클을 불러보세요." />
+<meta name="theme-color" content="#FBF6EE" />
+<meta property="og:title" content="피클 합동 비서실 · 오피스 맵" />
+<meta property="og:description" content="자음 피클 캐릭터와 함께하는 2D 인터랙티브 사무실 데모" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='26' fill='%235AC2EE'/><circle cx='37' cy='48' r='8' fill='%23fff'/><circle cx='63' cy='48' r='8' fill='%23fff'/><circle cx='37' cy='48' r='3.6' fill='%232A2839'/><circle cx='63' cy='48' r='3.6' fill='%232A2839'/></svg>" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="app">
+
+  <!-- ─────────── 상단 바 ─────────── -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 100 100"><rect x="6" y="6" width="88" height="88" rx="24" fill="#5AC2EE"/><circle cx="37" cy="47" r="8" fill="#fff"/><circle cx="63" cy="47" r="8" fill="#fff"/><circle cx="37" cy="47" r="3.6" fill="#2A2839"/><circle cx="63" cy="47" r="3.6" fill="#2A2839"/><path d="M34 68q16 10 32 0" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
+      </span>
+      <div class="brand-text">
+        <h1>피클 합동 비서실</h1>
+        <p class="brand-sub">오피스 맵 <span class="dot">·</span> <span id="modeLabel">데모 모드</span></p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <span class="pill" id="connPill" title="실시간 DB 연결 상태"><i class="led"></i><span id="connText">데모 모드</span></span>
+      <button class="btn btn-ghost" id="btnDb" type="button"><span aria-hidden="true">⚙️</span> DB 연결</button>
+    </div>
+  </header>
+
+  <!-- ─────────── 본문 ─────────── -->
+  <main class="stage">
+
+    <!-- 오피스 맵 -->
+    <section class="map-card" aria-label="오피스 맵">
+      <div class="map-toolbar">
+        <div class="zone-chips" id="zoneChips" role="group" aria-label="구역 바로가기"></div>
+        <button class="btn btn-chip" id="btnZoom" type="button" aria-pressed="false" title="미미 따라가기 확대"><span aria-hidden="true">🔍</span> 확대</button>
+      </div>
+
+      <div class="map-viewport" id="mapViewport">
+        <svg id="office" viewBox="0 0 1000 860" preserveAspectRatio="xMidYMid meet" role="img" aria-label="피클 합동 비서실 오피스 맵">
+          <defs>
+            <pattern id="plank" width="1000" height="46" patternUnits="userSpaceOnUse">
+              <line x1="0" y1="45.5" x2="1000" y2="45.5" stroke="#EBDCC8" stroke-width="1.4" opacity=".85" />
+            </pattern>
+            <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#CFEAFB"/><stop offset="1" stop-color="#EAF7FF"/>
+            </linearGradient>
+            <filter id="softShadow" x="-30%" y="-30%" width="160%" height="180%">
+              <feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#7A5A36" flood-opacity=".16" />
+            </filter>
+            <filter id="tinyShadow" x="-40%" y="-40%" width="180%" height="200%">
+              <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#7A5A36" flood-opacity=".14" />
+            </filter>
+          </defs>
+
+          <!-- 바닥 프레임 -->
+          <rect x="0" y="0" width="1000" height="860" fill="#E3D3BE" />
+          <rect x="0" y="0" width="1000" height="860" fill="url(#plank)" opacity=".5" />
+          <rect x="30" y="30" width="940" height="800" rx="26" fill="#FCF3E6" />
+          <rect x="30" y="30" width="940" height="800" rx="26" fill="url(#plank)" />
+
+          <!-- 구역 -->
+          <g id="zones">
+            <g class="zone" data-zone="desk">
+              <rect class="zone-fill" x="54" y="54" width="426" height="358" rx="24" fill="#E8F5FD" />
+              <rect class="zone-line" x="54" y="54" width="426" height="358" rx="24" />
+            </g>
+            <g class="zone" data-zone="meeting">
+              <rect class="zone-fill" x="520" y="54" width="426" height="358" rx="24" fill="#F2EEFE" />
+              <rect class="zone-line" x="520" y="54" width="426" height="358" rx="24" />
+            </g>
+            <g class="zone" data-zone="lounge">
+              <rect class="zone-fill" x="54" y="448" width="426" height="358" rx="24" fill="#E9F8F1" />
+              <rect class="zone-line" x="54" y="448" width="426" height="358" rx="24" />
+            </g>
+            <g class="zone" data-zone="lobby">
+              <rect class="zone-fill" x="520" y="448" width="426" height="358" rx="24" fill="#FFF3E2" />
+              <rect class="zone-line" x="520" y="448" width="426" height="358" rx="24" />
+            </g>
+          </g>
+
+          <!-- 가구·소품 (app.js가 그립니다) -->
+          <g id="furniture"></g>
+          <!-- 구역 이름표 -->
+          <g id="zoneLabels"></g>
+          <!-- 바닥 장식 -->
+          <g id="decor" pointer-events="none"></g>
+          <!-- 클릭 반짝임 -->
+          <g id="fx" pointer-events="none"></g>
+          <!-- 캐릭터 -->
+          <g id="critters"></g>
+          <!-- 벽 위 소품 -->
+          <g id="wallDecor" pointer-events="none"></g>
+        </svg>
+
+        <div class="bubbles" id="bubbles" aria-hidden="true"></div>
+        <div class="map-hint" id="mapHint">맵을 눌러 미미를 불러보세요</div>
+      </div>
+
+      <div class="map-status">
+        <span class="mini-avatar" id="statusAvatar"></span>
+        <span class="status-name" id="statusName">미미</span>
+        <span class="sep">·</span>
+        <span class="status-zone" id="statusZone">작업실</span>
+        <span class="sep">·</span>
+        <span class="status-text" id="statusText">대기 중</span>
+        <span class="status-clock" id="statusClock"></span>
+      </div>
+    </section>
+
+    <!-- 우측 패널 -->
+    <aside class="panel" aria-label="비서실 패널">
+      <nav class="tabs" role="tablist">
+        <button class="tab is-active" data-tab="chat" role="tab" aria-selected="true">💬 채팅</button>
+        <button class="tab" data-tab="memo" role="tab" aria-selected="false">📋 메모 보드<span class="tab-badge" id="memoBadge">0</span></button>
+        <button class="tab" data-tab="people" role="tab" aria-selected="false">👥 피클<span class="tab-badge" id="peopleBadge">0</span></button>
+      </nav>
+
+      <!-- 채팅 -->
+      <section class="tab-panel is-active" id="panel-chat" role="tabpanel">
+        <div class="chat-log" id="chatLog" aria-live="polite"></div>
+        <div class="quick-row" id="quickRow">
+          <button class="chip" type="button">안녕!</button>
+          <button class="chip" type="button">회의 시작할까요?</button>
+          <button class="chip" type="button">커피 한 잔 ☕</button>
+          <button class="chip" type="button">수고했어요 👏</button>
+        </div>
+        <form class="chat-form" id="chatForm" autocomplete="off">
+          <input id="chatInput" type="text" placeholder="미미에게 말 걸기…" maxlength="200" aria-label="메시지" />
+          <button class="send" type="submit" aria-label="보내기">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 21 4l-7.5 18-2.6-7.2L3 11.5z" fill="currentColor"/></svg>
+          </button>
+        </form>
+      </section>
+
+      <!-- 메모 보드 -->
+      <section class="tab-panel" id="panel-memo" role="tabpanel" hidden>
+        <div class="panel-head">
+          <h2>오늘의 안건 &amp; 할 일</h2>
+          <p class="hint">회의실 화이트보드에 그대로 붙습니다.</p>
+        </div>
+        <form class="memo-form" id="memoForm" autocomplete="off">
+          <input inputmode="text" id="memoInput" type="text" placeholder="안건이나 할 일을 적어보세요" maxlength="80" aria-label="메모" />
+          <button class="btn btn-primary" type="submit">추가</button>
+        </form>
+        <div class="memo-list" id="memoList"></div>
+        <div class="memo-foot">
+          <span id="memoSummary">0개 · 남은 일 0개</span>
+          <button class="link-btn" id="memoClearDone" type="button">완료 항목 지우기</button>
+        </div>
+      </section>
+
+      <!-- 피클 -->
+      <section class="tab-panel" id="panel-people" role="tabpanel" hidden>
+        <div class="panel-head">
+          <h2>함께 있는 피클</h2>
+          <p class="hint">지금 이 사무실에 있는 친구들이에요.</p>
+        </div>
+        <div class="people-list" id="peopleList"></div>
+
+        <div class="room-box">
+          <div class="room-box-head">
+            <span class="room-label">방 코드</span>
+            <code id="roomCode">PICKLE-0000</code>
+            <button class="link-btn" id="copyRoom" type="button">복사</button>
+          </div>
+          <p class="room-note" id="roomNote">데모 모드예요. DB를 연결하면 같은 코드로 들어온 친구 피클과 실시간으로 만날 수 있어요.</p>
+          <div class="room-actions">
+            <button class="btn btn-soft" id="btnInvite" type="button">🔗 초대 링크 복사</button>
+            <button class="btn btn-soft" id="btnMe" type="button">🎨 내 피클 꾸미기</button>
+          </div>
+        </div>
+      </section>
+    </aside>
+  </main>
+</div>
+
+<!-- ─────────── DB 연결 다이얼로그 ─────────── -->
+<dialog class="dlg" id="dbDialog">
+  <form method="dialog" class="dlg-form" id="dbForm">
+    <header class="dlg-head">
+      <h2>Firebase Realtime Database 연결</h2>
+      <p>설정을 넣으면 지금 이 페이지가 바로 실시간 멀티 접속 사무실로 바뀝니다. 비워두면 데모 모드로 동작해요.</p>
+    </header>
+
+    <label class="field">
+      <span>Database URL <em>필수</em></span>
+      <input name="databaseURL" id="fDbUrl" type="url" placeholder="https://my-pickle-office-default-rtdb.firebaseio.com" />
+    </label>
+    <div class="field-row">
+      <label class="field"><span>API Key</span><input name="apiKey" id="fApiKey" type="text" placeholder="AIza…" /></label>
+      <label class="field"><span>Project ID</span><input name="projectId" id="fProjectId" type="text" placeholder="my-pickle-office" /></label>
+    </div>
+    <div class="field-row">
+      <label class="field"><span>Auth Domain</span><input name="authDomain" id="fAuthDomain" type="text" placeholder="my-pickle-office.firebaseapp.com" /></label>
+      <label class="field"><span>App ID</span><input name="appId" id="fAppId" type="text" placeholder="1:1234567890:web:abcdef" /></label>
+    </div>
+    <label class="field">
+      <span>방 코드</span>
+      <input name="room" id="fRoom" type="text" placeholder="PICKLE-0000" />
+    </label>
+
+    <p class="dlg-note">🔒 입력한 값은 이 브라우저(localStorage)에만 저장되고 서버로 보내지 않아요. 대신 <code>config.js</code>에 넣어두면 방문자 모두가 같은 방으로 들어옵니다.</p>
+
+    <div class="dlg-status" id="dbStatus" role="status"></div>
+
+    <footer class="dlg-foot">
+      <button class="btn btn-ghost" value="cancel" type="button" id="dbCancel">닫기</button>
+      <button class="btn btn-ghost" value="off" type="button" id="dbOff" hidden>연결 해제</button>
+      <button class="btn btn-primary" value="connect" type="submit" id="dbConnect">연결하기</button>
+    </footer>
+  </form>
+</dialog>
+
+<!-- ─────────── 내 피클 꾸미기 ─────────── -->
+<dialog class="dlg" id="meDialog">
+  <form method="dialog" class="dlg-form" id="meForm">
+    <header class="dlg-head">
+      <h2>내 피클 꾸미기</h2>
+      <p>자음 하나가 몸이 되고, 색을 고르면 나만의 피클이 완성돼요.</p>
+    </header>
+    <label class="field">
+      <span>이름</span>
+      <input name="name" id="fName" type="text" maxlength="8" placeholder="미미" />
+    </label>
+    <div class="field">
+      <span>자음 몸체</span>
+      <div class="shape-grid" id="shapeGrid"></div>
+    </div>
+    <div class="field">
+      <span>색상</span>
+      <div class="color-row" id="colorRow"></div>
+    </div>
+    <div class="me-preview"><span id="mePreview"></span></div>
+    <footer class="dlg-foot">
+      <button class="btn btn-ghost" value="cancel" type="button" id="meCancel">취소</button>
+      <button class="btn btn-primary" value="save" type="submit">저장</button>
+    </footer>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
