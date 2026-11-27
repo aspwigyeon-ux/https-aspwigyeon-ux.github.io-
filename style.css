@@ -106,6 +106,7 @@ code{ font-family:'SF Mono', ui-monospace, Menlo, monospace; }
   transition:transform .16s ease, box-shadow .16s ease, background .16s ease, border-color .16s ease;
   white-space:nowrap;
 }
+.btn[hidden]{ display:none; }
 .btn:hover{ background:#FFFDFA; border-color:#E2D5C3; box-shadow:var(--sh-sm); }
 .btn:active{ transform:translateY(1px) scale(.985); }
 .btn-primary{
