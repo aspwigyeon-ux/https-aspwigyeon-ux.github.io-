@@ -93,4 +93,4 @@ https://aspwigyeon-ux.github.io/https-aspwigyeon-ux.github.io-/
 
 - 외부 라이브러리 없이 순수 HTML · CSS · JavaScript(ES6)로만 만들었습니다.
 - Firebase SDK는 **DB 연결을 누른 순간에만** 불러옵니다(데모 모드는 완전 오프라인 동작).
-- 아이폰 Safari · 안드로이드 Chrome · 데스크톱 브라우저에서 동작을 확인했습니다.
+- 데스크톱 2단 레이아웃과 아이폰 세로 화면(390px) 기준으로 반응형을 맞췄습니다.
