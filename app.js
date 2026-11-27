@@ -316,7 +316,7 @@
   }
 
   // 다른 피클과 너무 가깝지 않은 자리를 고릅니다.
-  function freeSpot(cx, cy, spread = 50, exclude = null, minDist = 54) {
+  function freeSpot(cx, cy, spread = 50, exclude = null, minDist = 82) {
     let best = { x: cx, y: cy }, bestScore = -1;
     for (let i = 0; i < 16; i++) {
       const p = {
